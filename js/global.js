@@ -110,10 +110,15 @@ MC.uploadImage = (file, folder = 'uploads', onProgress = null) => {
 MC.formatDate = iso =>
   new Date(iso).toLocaleDateString('en-NG', { year: 'numeric', month: 'long', day: 'numeric' });
 
+/* Escape text from Firestore before it goes into HTML */
+MC.esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* Only allow http(s) image URLs */
+MC.safeUrl = (u, fallback) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : fallback);
+
 MC.excerpt = (html, maxLen = 140) => {
-  const d = document.createElement('div');
-  d.innerHTML = html || '';
-  const t = d.textContent || '';
+  /* DOMParser builds an inert document: nothing in the post can run here */
+  const t = new DOMParser().parseFromString(html || '', 'text/html').body.textContent || '';
   return t.length > maxLen ? t.slice(0, maxLen).trimEnd() + '…' : t;
 };
 
@@ -240,15 +245,16 @@ MC.deleteVolunteer = async (id) => {
 
 /* ── RENDER BLOG CARD ── */
 MC.renderCard = (post, basePath = '') => {
-  const img     = post.image || 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&q=80';
-  const cat     = post.category || 'News';
-  const excerpt = post.excerpt || MC.excerpt(post.content, 120);
-  const date    = MC.formatDate(post.date);
-  const href    = basePath + 'blog-posts.html?id=' + post.id;
+  const img     = MC.safeUrl(post.image, 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&q=80');
+  const cat     = MC.esc(post.category || 'News');
+  const excerpt = MC.esc(post.excerpt || MC.excerpt(post.content, 120));
+  const date    = MC.esc(MC.formatDate(post.date));
+  const href    = basePath + 'blog-posts.html?id=' + encodeURIComponent(post.id);
+  const title   = MC.esc(post.title);
   return `<a class="post-card" href="${href}">
-    <div class="post-card-wrap"><img class="post-card-img" src="${img}" alt="${post.title}" loading="lazy"></div>
-    <div class="post-card-meta"><span class="post-card-cat">${cat}</span><span>·</span><span>${date}</span></div>
-    <h3>${post.title}</h3>
+    <div class="post-card-wrap"><img class="post-card-img" src="${MC.esc(img)}" alt="" loading="lazy"></div>
+    <div class="post-card-meta"><span class="post-card-cat">${cat}</span><span aria-hidden="true">·</span><span>${date}</span></div>
+    <h3>${title}</h3>
     <p>${excerpt}</p>
   </a>`;
 };

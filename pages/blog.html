@@ -101,7 +101,6 @@
     let allPosts = [], activeCat = 'all', searchVal = '';
 
     async function init() {
-      await MC.seedIfEmpty();
       allPosts = await MC.getPosts();
       render();
     }
