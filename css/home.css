@@ -1,20 +1,18 @@
 /* home.css: river, field and sand */
 
-/* Hero: words on sand, photograph running to the right edge */
+/* Hero: a full-width statement on sand, then a wide panoramic band of photograph */
 .hero { background: var(--sand-light); }
-.hero-grid {
-  display: grid; grid-template-columns: 6fr 6fr; align-items: stretch;
-  min-height: calc(100svh - var(--nav-h));
-}
+.hero-grid { display: block; }
 .hero-text {
-  align-self: center;
-  padding: var(--space-2xl) var(--gutter) var(--space-2xl) max(var(--gutter), calc((100vw - var(--max-w)) / 2 + var(--gutter)));
+  max-width: var(--max-w); margin: 0 auto;
+  padding: var(--space-2xl) var(--gutter) var(--space-xl);
+  display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-xl); align-items: end;
 }
-.hero-text h1 { max-width: 12ch; }
-.hero-sub { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.6; color: var(--ink); margin-top: var(--space-lg); max-width: 40ch; }
-.hero-ctas { display: flex; gap: 1.75rem; align-items: center; flex-wrap: wrap; margin-top: var(--space-xl); }
-.hero-img-wrap { position: relative; min-height: 420px; }
-.hero-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-text h1 { max-width: 13ch; font-size: clamp(2.9rem, 6.6vw, 6.25rem); }
+.hero-sub { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.6; color: var(--ink); max-width: 40ch; }
+.hero-ctas { display: flex; gap: 1.75rem; align-items: center; flex-wrap: wrap; margin-top: var(--space-lg); }
+.hero-img-wrap { margin: 0; }
+.hero-img-wrap img { width: 100%; height: clamp(260px, 42vw, 560px); object-fit: cover; object-position: 50% 45%; }
 
 /* Impact: a river-blue field with the numbers large */
 .impact-strip { background: var(--river); color: var(--white); padding: var(--space-xl) 0; }
@@ -72,9 +70,7 @@
 .newsletter-small { margin-top: 0.75rem; font-size: 0.95rem; color: var(--ink); }
 
 @media (max-width: 980px) {
-  .hero-grid { grid-template-columns: 1fr; min-height: 0; }
-  .hero-img-wrap { min-height: 58vw; order: -1; }
-  .hero-text { padding: var(--space-xl) var(--gutter); }
+  .hero-text { grid-template-columns: 1fr; gap: var(--space-md); padding: var(--space-xl) var(--gutter); }
   .mission-inner, .quote-inner, .vcta-inner, .newsletter-inner { grid-template-columns: 1fr; }
   .impact-inner { grid-template-columns: 1fr 1fr; row-gap: var(--space-lg); }
   .programs-grid { grid-template-columns: 1fr; }
